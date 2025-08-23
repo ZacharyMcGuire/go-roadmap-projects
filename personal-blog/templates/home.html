@@ -1,0 +1,22 @@
+{{define "home"}}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Blog</title>
+</head>
+
+<body>
+    <h1>Personal Blog</h1>
+
+    <ul>
+        {{range .Posts}}
+        <li>{{.Title}}<small style="float: right">{{.Created.Format "2 Jan, 2006"}}</small></li>
+        {{end}}
+    </ul>
+</body>
+
+</html>
+{{end}}
