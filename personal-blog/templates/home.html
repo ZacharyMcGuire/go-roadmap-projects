@@ -12,8 +12,8 @@
     <h1>Personal Blog</h1>
 
     <ul>
-        {{range .Posts}}
-        <li>{{.Title}}<small style="float: right">{{.Created.Format "2 Jan, 2006"}}</small></li>
+        {{range $i, $post := .Posts}}
+        <li><a href="/publication/{{$i}}">{{.Title}}</a><small style="float: right">{{.Created.Format "2 Jan, 2006"}}</small></li>
         {{end}}
     </ul>
 </body>

@@ -4,11 +4,13 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"strconv"
 	"time"
 )
 
 type Post struct {
 	Title   string
+	Content string
 	Created time.Time
 }
 
@@ -17,7 +19,11 @@ func newPost(title string, created string) Post {
 	if err != nil {
 		log.Fatal("Unable to parse created date of new blog post", err)
 	}
-	return Post{Title: title, Created: t}
+	return Post{
+		Title:   title,
+		Content: "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quas, quia! Voluptatum quasi id corrupti inventore est quas laboriosam iste ex quia obcaecati corporis praesentium ipsa alias, quibusdam laborum iure dignissimos.",
+		Created: t,
+	}
 }
 
 func getPosts() []Post {
@@ -53,6 +59,16 @@ func main() {
 			http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
 
 		}
+	})
+
+	mux.HandleFunc("GET /publication/{id}", func(w http.ResponseWriter, r *http.Request) {
+		id, err := strconv.Atoi(r.PathValue("id"))
+		if err != nil {
+			log.Println("Unable to convert post id to integer", err)
+		}
+		p := getPosts()[id]
+
+		tmpl.ExecuteTemplate(w, "post", p)
 	})
 
 	http.ListenAndServe(":8080", mux)
