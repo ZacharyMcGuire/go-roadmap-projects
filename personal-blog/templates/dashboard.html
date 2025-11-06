@@ -1,0 +1,61 @@
+{{define "dashboard"}}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <script src="https://kit.fontawesome.com/52ea1b2b0f.js" crossorigin="anonymous"></script>
+
+    <title>Personal Blog • {{ .Title }}</title>
+</head>
+
+<body>
+    <div class="container">
+        <section class="hero">
+            <div class="hero-body">
+                <p class="title">Hello, {{ .User }}{{ if not .User }}Administrator{{end}}!</p>
+                <p class="subtitle">Site Dashboard</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="columns">
+                <h1 class="title column">Publications</h1>
+                <p class="buttons column">
+                    <button class="button is-pulled-right">
+                        <span class="icon"><i class="fa-regular fa-file"></i></span>
+                        <span>New Publication</span>
+                    </button>
+                </p>
+            </div>
+            <table class="table is-striped is-hoverable">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Published</th>
+                        <th>Snippet</th>
+                        <th><abbr title="Edit">E</abbr></th>
+                        <th><abbr title="Delete">D</abbr></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{ range $i, $post := .Posts }}
+                    <tr>
+                        <td>{{ .Title}}</td>
+                        <td>{{ .Created.Format "2 Jan, 2006" }}</td>
+                        <td class="has-text-justified">{{ printf "%.255s" .Content }}</td>
+                        <td><a class="button" href="#"><span class="icon"> <i class="fa-regular fa-pen-to-square"></i> </span></a></td>
+                        <td><a class="button" href="#"><span class="icon"> <i class="fa-regular fa-trash-can"></i> </span></a></td>
+                    </tr>
+                    {{ end }}
+                </tbody>
+            </table>
+        </section>
+    </div>
+</body>
+
+</html>
+{{end}}

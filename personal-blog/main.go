@@ -49,8 +49,10 @@ func main() {
 
 		case "GET":
 			data := struct {
+				Title string
 				Posts []Post
 			}{
+				Title: "Homepage",
 				Posts: getPosts(),
 			}
 			tmpl.ExecuteTemplate(w, "home", data)
@@ -69,6 +71,20 @@ func main() {
 		p := getPosts()[id]
 
 		tmpl.ExecuteTemplate(w, "post", p)
+	})
+
+	mux.HandleFunc("GET /admin", func(w http.ResponseWriter, r *http.Request) {
+		data := struct {
+			Title string
+			User  string
+			Posts []Post
+		}{
+			Title: "Administration Dashboard",
+			User:  "Zachary",
+			Posts: getPosts(),
+		}
+
+		tmpl.ExecuteTemplate(w, "dashboard", data)
 	})
 
 	http.ListenAndServe(":8080", mux)
